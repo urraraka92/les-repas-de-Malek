@@ -1,0 +1,45 @@
+:root{--encre:#2d2140;--fraise:#c92a63;--fond:#eef4ff;--blanc:#fff;--gris:#5d5873}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;line-height:1.2;margin:0}
+header{background:var(--fraise);color:var(--blanc);padding:40px max(16px,calc(50% - 490px)) 56px;border-radius:0 0 36px 36px}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800}
+header p{margin:8px 0 0}
+main{max-width:1012px;margin:auto;padding:0 16px}
+section{margin:36px 0}
+h2{font-size:1.6rem}
+.note{background:#ffe59a;border-radius:18px;padding:14px 18px;margin:-26px 0 0;position:relative}
+.titre{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.small,footer{color:var(--gris);font-size:.92rem}
+button{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.btn{display:inline-block;min-height:44px;padding:9px 18px;border:2px solid var(--encre);border-radius:99px;background:var(--encre);color:var(--blanc);font-weight:700;text-decoration:none}
+.btn.doux{background:transparent;color:var(--encre)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px}
+.days button{flex:1 0 auto;min-height:46px;padding:8px 16px;border:0;border-radius:14px;background:var(--blanc);color:var(--encre)}
+.days button.active{background:var(--fraise);color:var(--blanc)}
+/* Le plateau à compartiments */
+.plateau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#b9cdf5;padding:12px;border-radius:34px}
+.meal{display:flex;flex-direction:column;align-items:flex-start;background:var(--blanc);border-radius:24px;padding:20px;box-shadow:inset 0 3px 8px #2d21401f}
+.meal:nth-child(1){background:#fff6cf}.meal:nth-child(2){background:#e4f6e9}.meal:nth-child(3){background:#ffe4ec}.meal:nth-child(4){background:#ece6ff}
+.meal header{all:unset;display:flex;gap:12px;align-items:center}
+.emoji{font-size:2.2rem}
+.meal h3{font-size:1.3rem}
+.meal time{color:var(--gris);font-weight:700}
+.meal p{margin:12px 0 16px;font-size:1.06rem}
+.meal .btn{margin-top:auto}
+.courses{columns:3 240px;column-gap:14px}
+.groupe{break-inside:avoid;background:var(--blanc);border-radius:20px;padding:18px;margin-bottom:14px}
+.groupe label{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer}
+.groupe input{flex:none;width:20px;height:20px;accent-color:var(--fraise)}
+.groupe input:checked+span{text-decoration:line-through;color:var(--gris)}
+.compteur{font-weight:700}
+.securite{background:var(--blanc);border:3px solid var(--fraise);border-radius:24px;padding:22px}
+.securite li{margin:8px 0}
+footer{text-align:center;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
+dialog{width:min(calc(100vw - 24px),560px);max-height:82vh;overflow:auto;border:0;border-radius:24px;padding:22px;color:var(--encre)}
+dialog::backdrop{background:#2d214099}
+dialog li{margin:7px 0}
+@media (max-width:640px){
+  .plateau{grid-template-columns:minmax(0,1fr);border-radius:28px;padding:9px}
+}
