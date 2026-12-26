@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Les repas de Malek</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Les repas de Malek 🍓</h1>
+    <p>Un petit menu simple pour organiser la semaine en famille</p>
+  </header>
+  <main>
+    <p class="note"><strong>À savoir :</strong> idées générales pour un enfant de 2 ans, à adapter à ses habitudes, son appétit et ses éventuelles allergies. Le poids indiqué par la famille ne suffit pas à déterminer des portions ou un régime.</p>
+
+    <section>
+      <div class="titre">
+        <h2>Le menu de la semaine</h2>
+        <button class="btn" type="button" id="refreshMenu">Actualiser les repas</button>
+      </div>
+      <p class="small">Des idées variées, avec quelques plats algériens adaptés. Adapter les textures et les morceaux aux capacités de Malek.</p>
+      <nav class="days" id="days" aria-label="Jours de la semaine"></nav>
+      <div class="plateau" id="meals"></div>
+    </section>
+
+    <section>
+      <div class="titre">
+        <h2>Les courses de la semaine</h2>
+        <span class="compteur" id="counter" aria-live="polite"></span>
+      </div>
+      <p class="small">Coche les produits au fur et à mesure. Ajustez les quantités selon le nombre de personnes et ce que vous avez déjà.</p>
+      <div class="courses" id="shopping"></div>
+    </section>
+
+    <section class="securite">
+      <h2>Petits rappels de sécurité</h2>
+      <ul>
+        <li>Malek mange assis, calmement et sous la surveillance d’un adulte.</li>
+        <li>Couper les aliments ronds (raisin, tomates cerises) en petits morceaux dans la longueur ; retirer noyaux et pépins.</li>
+        <li>Éviter les aliments durs ou ronds à risque d’étouffement : noix entières, popcorn, bonbons durs, morceaux de carotte crue.</li>
+        <li>Adapter les textures à ses capacités de mastication et vérifier soigneusement l’absence d’arêtes dans le poisson.</li>
+        <li>En cas d’allergie, de difficulté à manger ou de consigne médicale, demander conseil à son pédiatre.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Menu d’idées, pas un programme médical ou nutritionnel personnalisé.</footer>
+
+  <dialog id="recipeDialog" aria-labelledby="recipeTitle">
+    <h2 id="recipeTitle">Recette</h2>
+    <div id="recipeContent"></div>
+    <button class="btn doux" type="button" id="closeRecipe">Fermer</button>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
