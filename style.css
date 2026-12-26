@@ -1,45 +1,168 @@
-:root{--encre:#2d2140;--fraise:#c92a63;--fond:#eef4ff;--blanc:#fff;--gris:#5d5873}
-*{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-wrap:anywhere}
-h1,h2,h3{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;line-height:1.2;margin:0}
-header{background:var(--fraise);color:var(--blanc);padding:40px max(16px,calc(50% - 490px)) 56px;border-radius:0 0 36px 36px}
-h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800}
-header p{margin:8px 0 0}
-main{max-width:1012px;margin:auto;padding:0 16px}
-section{margin:36px 0}
-h2{font-size:1.6rem}
-.note{background:#ffe59a;border-radius:18px;padding:14px 18px;margin:-26px 0 0;position:relative}
-.titre{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-.small,footer{color:var(--gris);font-size:.92rem}
-button{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-.btn{display:inline-block;min-height:44px;padding:9px 18px;border:2px solid var(--encre);border-radius:99px;background:var(--encre);color:var(--blanc);font-weight:700;text-decoration:none}
+/* ========== 1. Couleurs et réglages ========== */
+:root{
+  color-scheme:light dark;
+  --encre:#2d2140; --gris:#625c7a; --fraise:#c42360; --fraise-fonce:#9c174a;
+  --fond:#f3f6ff; --carte:#fff; --ligne:#2d214018; --plateau:#c3d3f7;
+  --note:#ffe79c; --matin:#fff5c9; --midi:#dff5e6; --gouter:#ffe2ec; --soir:#e9e3ff;
+  --ombre:0 1px 2px #2d21400f,0 10px 28px -12px #2d214040;
+  --rayon:24px; --titre:"Baloo Bhaijaan 2",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f2eefc; --gris:#bbb4d3; --fraise:#ff7aa9; --fraise-fonce:#ffa3c2;
+    --fond:#17122a; --carte:#241d3d; --ligne:#ffffff1c; --plateau:#37305a;
+    --note:#4a3d12; --matin:#3d351a; --midi:#1c3a2a; --gouter:#44212f; --soir:#302a55;
+    --ombre:0 10px 28px -12px #000a;
+  }
+}
+
+/* ========== 2. Base ========== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;background:var(--fond);color:var(--encre);
+  font:1rem/1.6 "Nunito Sans",system-ui,sans-serif;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--titre);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.45rem,4vw,1.9rem);font-weight:800}
+h3{font-size:1.25rem}
+p{text-wrap:pretty}
+::selection{background:#ffd45c;color:#2d2140}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+
+/* ========== 3. En-tête ========== */
+body>header{
+  position:relative;overflow:hidden;color:#fff;
+  padding:calc(48px + env(safe-area-inset-top)) max(20px,calc(50% - 490px)) 72px;
+  background-color:#c42360;
+  background-image:radial-gradient(#ffffff2e 2px,transparent 2.5px); /* pépins de fraise */
+  background-size:26px 26px;
+  border-radius:0 0 44px 44px;
+}
+h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:800;letter-spacing:-.01em;text-shadow:0 3px 0 #8e1244}
+body>header p{margin:10px 0 0;font-size:1.1rem;max-width:42ch}
+
+/* ========== 4. Mise en page ========== */
+main{max-width:1012px;margin:0 auto;padding:0 16px}
+section{margin:44px 0}
+.note{
+  position:relative;margin:-32px 0 0;padding:16px 20px;
+  background:var(--note);border-radius:20px;box-shadow:var(--ombre);
+}
+.titre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.small{color:var(--gris);font-size:.95rem;max-width:68ch}
+
+/* ========== 5. Boutons ========== */
+button{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:46px;padding:10px 20px;border:2px solid var(--encre);border-radius:99px;
+  background:var(--encre);color:var(--fond);font-weight:700;text-decoration:none;
+  transition:background-color .2s,color .2s,transform .12s;
+}
+.btn:active{transform:scale(.96)}
 .btn.doux{background:transparent;color:var(--encre)}
-.days{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px}
-.days button{flex:1 0 auto;min-height:46px;padding:8px 16px;border:0;border-radius:14px;background:var(--blanc);color:var(--encre)}
-.days button.active{background:var(--fraise);color:var(--blanc)}
-/* Le plateau à compartiments */
-.plateau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:#b9cdf5;padding:12px;border-radius:34px}
-.meal{display:flex;flex-direction:column;align-items:flex-start;background:var(--blanc);border-radius:24px;padding:20px;box-shadow:inset 0 3px 8px #2d21401f}
-.meal:nth-child(1){background:#fff6cf}.meal:nth-child(2){background:#e4f6e9}.meal:nth-child(3){background:#ffe4ec}.meal:nth-child(4){background:#ece6ff}
-.meal header{all:unset;display:flex;gap:12px;align-items:center}
-.emoji{font-size:2.2rem}
-.meal h3{font-size:1.3rem}
-.meal time{color:var(--gris);font-weight:700}
-.meal p{margin:12px 0 16px;font-size:1.06rem}
+
+/* ========== 6. Jours ========== */
+.days{
+  position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;
+  margin:0 -4px 10px;padding:calc(10px + env(safe-area-inset-top)) 4px 10px;
+  background:var(--fond);scrollbar-width:none;scroll-snap-type:x proximity;
+}
+.days::-webkit-scrollbar{display:none}
+.days button{
+  flex:1 0 auto;min-height:48px;padding:8px 18px;scroll-snap-align:start;
+  border:1px solid var(--ligne);border-radius:16px;background:var(--carte);color:var(--encre);
+  transition:background-color .2s,transform .12s;
+}
+.days button.active{background:#c42360;border-color:#c42360;color:#fff;box-shadow:0 4px 0 #8e1244}
+.days button:active{transform:translateY(2px)}
+
+/* ========== 7. Plateau repas ========== */
+.plateau{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  padding:14px;background:var(--plateau);border-radius:38px;box-shadow:var(--ombre);
+}
+.meal{
+  display:flex;flex-direction:column;align-items:flex-start;
+  padding:22px;border-radius:var(--rayon);background:var(--carte);
+  box-shadow:inset 0 3px 8px #2d21401c;
+}
+.meal:nth-child(1){background:var(--matin)}
+.meal:nth-child(2){background:var(--midi)}
+.meal:nth-child(3){background:var(--gouter)}
+.meal:nth-child(4){background:var(--soir)}
+.meal header{display:flex;align-items:center;gap:14px}
+.emoji{
+  display:grid;place-items:center;flex:none;width:60px;height:60px;
+  font-size:2rem;background:var(--carte);border-radius:50%;box-shadow:var(--ombre);
+}
+.meal time{display:block;color:var(--gris);font-weight:700;font-variant-numeric:tabular-nums}
+.meal p{margin:16px 0 20px;font-size:1.08rem}
+.meal p:dir(rtl){align-self:stretch}
 .meal .btn{margin-top:auto}
-.courses{columns:3 240px;column-gap:14px}
-.groupe{break-inside:avoid;background:var(--blanc);border-radius:20px;padding:18px;margin-bottom:14px}
-.groupe label{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer}
-.groupe input{flex:none;width:20px;height:20px;accent-color:var(--fraise)}
-.groupe input:checked+span{text-decoration:line-through;color:var(--gris)}
-.compteur{font-weight:700}
-.securite{background:var(--blanc);border:3px solid var(--fraise);border-radius:24px;padding:22px}
-.securite li{margin:8px 0}
-footer{text-align:center;padding:10px 16px calc(24px + env(safe-area-inset-bottom))}
-dialog{width:min(calc(100vw - 24px),560px);max-height:82vh;overflow:auto;border:0;border-radius:24px;padding:22px;color:var(--encre)}
-dialog::backdrop{background:#2d214099}
-dialog li{margin:7px 0}
+
+/* ========== 8. Courses ========== */
+.compteur{
+  padding:6px 16px;border-radius:99px;background:var(--midi);
+  font-weight:700;font-variant-numeric:tabular-nums;
+}
+.courses{columns:3 260px;column-gap:14px}
+.groupe{
+  break-inside:avoid;margin-bottom:14px;padding:20px 16px;
+  background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);box-shadow:var(--ombre);
+}
+.groupe h3{margin:0 8px 10px}
+.groupe label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 8px;border-radius:12px;cursor:pointer}
+.groupe input{
+  appearance:none;-webkit-appearance:none;flex:none;display:grid;place-content:center;
+  width:24px;height:24px;margin:0;border:2px solid var(--gris);border-radius:8px;cursor:pointer;
+}
+.groupe input:checked{background:#2f7d5b;border-color:#2f7d5b}
+.groupe input:checked::after{content:"✓";color:#fff;font:800 16px/1 system-ui}
+.groupe input:checked+span{color:var(--gris);text-decoration:line-through}
+
+/* ========== 9. Sécurité et pied de page ========== */
+.securite{background:var(--carte);border:3px solid var(--fraise);border-radius:30px;padding:26px;box-shadow:var(--ombre)}
+.securite ul{margin:14px 0 0;padding-left:22px}
+.securite li{margin:10px 0;padding-left:4px}
+.securite li::marker{color:var(--fraise);font-size:1.2em}
+footer{padding:8px 16px calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--gris);font-size:.9rem}
+
+/* ========== 10. Fenêtre recette ========== */
+dialog{
+  width:min(calc(100vw - 24px),580px);max-height:85vh;overflow:auto;overscroll-behavior:contain;
+  padding:26px;border:0;border-radius:30px;background:var(--carte);color:var(--encre);box-shadow:0 30px 80px #0007;
+}
+dialog[open]{animation:ouvrir .25s ease-out}
+dialog::backdrop{background:#17102bb3;backdrop-filter:blur(4px)}
+dialog ol{padding-left:22px}
+dialog li{margin:10px 0}
+dialog li::marker{color:var(--fraise);font-weight:800}
+body:has(dialog[open]){overflow:hidden}
+@keyframes ouvrir{from{opacity:0;transform:translateY(20px) scale(.97)}}
+
+/* ========== 11. Survol, mobile, accessibilité, impression ========== */
+@media (hover:hover){
+  .btn:hover{background:#c42360;border-color:#c42360;color:#fff}
+  .days button:not(.active):hover{background:var(--gouter)}
+  .groupe label:hover{background:var(--fond)}
+}
 @media (max-width:640px){
-  .plateau{grid-template-columns:minmax(0,1fr);border-radius:28px;padding:9px}
+  body>header{padding-bottom:64px;border-radius:0 0 30px 30px}
+  .plateau{grid-template-columns:minmax(0,1fr);padding:9px;gap:9px;border-radius:32px}
+  .meal{padding:18px}
+  .meal .btn,.titre .btn{width:100%}
+  .securite,dialog{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .days,.btn,dialog{display:none}
+  body>header{background:none;color:#000;padding:0 16px}
+  h1{text-shadow:none}
+  .meal,.groupe{break-inside:avoid;box-shadow:none}
 }
