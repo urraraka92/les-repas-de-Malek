@@ -1,168 +1,154 @@
-/* ========== 1. Couleurs et réglages ========== */
+/* ===== Style « Pique-nique » : nappe vichy, autocollants et ombres ===== */
 :root{
   color-scheme:light dark;
-  --encre:#2d2140; --gris:#625c7a; --fraise:#c42360; --fraise-fonce:#9c174a;
-  --fond:#f3f6ff; --carte:#fff; --ligne:#2d214018; --plateau:#c3d3f7;
-  --note:#ffe79c; --matin:#fff5c9; --midi:#dff5e6; --gouter:#ffe2ec; --soir:#e9e3ff;
-  --ombre:0 1px 2px #2d21400f,0 10px 28px -12px #2d214040;
-  --rayon:24px; --titre:"Baloo Bhaijaan 2",system-ui,sans-serif;
+  --encre:#33204a; --gris:#655b7d; --fraise:#d42a66;
+  --fond:#fff8ec; --carreau:#e8558018; --carte:#fffefb; --plateau:#d49a63;
+  --matin:#ffedA8; --midi:#cdf2d9; --gouter:#ffd3e1; --soir:#ddd4ff;
+  --relief:6px 6px 0 var(--encre);
+  --douce:0 18px 30px -12px #4a235a55;
+  --titre:"Baloo Bhaijaan 2",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --encre:#f2eefc; --gris:#bbb4d3; --fraise:#ff7aa9; --fraise-fonce:#ffa3c2;
-    --fond:#17122a; --carte:#241d3d; --ligne:#ffffff1c; --plateau:#37305a;
-    --note:#4a3d12; --matin:#3d351a; --midi:#1c3a2a; --gouter:#44212f; --soir:#302a55;
-    --ombre:0 10px 28px -12px #000a;
+    --encre:#f5efff; --gris:#c3bbda; --fraise:#ff82ad;
+    --fond:#1b1430; --carreau:#ff82ad10; --carte:#2a2146; --plateau:#6b4a34;
+    --matin:#4a3f17; --midi:#1e4330; --gouter:#512639; --soir:#362e66;
+    --relief:6px 6px 0 #07040f; --douce:0 18px 30px -12px #000c;
   }
 }
 
-/* ========== 2. Base ========== */
+/* Base : la nappe */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
-  margin:0;min-height:100vh;background:var(--fond);color:var(--encre);
+  margin:0;color:var(--encre);background-color:var(--fond);
+  background-image:linear-gradient(90deg,var(--carreau) 50%,transparent 50%),linear-gradient(var(--carreau) 50%,transparent 50%);
+  background-size:44px 44px;
   font:1rem/1.6 "Nunito Sans",system-ui,sans-serif;overflow-wrap:break-word;
-  -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:var(--titre);line-height:1.2;margin:0;text-wrap:balance}
-h2{font-size:clamp(1.45rem,4vw,1.9rem);font-weight:800}
+h1,h2,h3{font-family:var(--titre);line-height:1.2;margin:0}
+h2{font-size:clamp(1.4rem,4vw,1.9rem);font-weight:800}
 h3{font-size:1.25rem}
-p{text-wrap:pretty}
-::selection{background:#ffd45c;color:#2d2140}
 :focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+main{max-width:1012px;margin:0 auto;padding:0 18px}
+section{margin:52px 0}
 
-/* ========== 3. En-tête ========== */
+/* En-tête : auvent festonné */
 body>header{
-  position:relative;overflow:hidden;color:#fff;
-  padding:calc(48px + env(safe-area-inset-top)) max(20px,calc(50% - 490px)) 72px;
-  background-color:#c42360;
-  background-image:radial-gradient(#ffffff2e 2px,transparent 2.5px); /* pépins de fraise */
-  background-size:26px 26px;
-  border-radius:0 0 44px 44px;
+  position:relative;text-align:center;color:#fff;
+  padding:calc(44px + env(safe-area-inset-top)) 18px 62px;
+  background:repeating-linear-gradient(90deg,#d42a66 0 48px,#be1f57 48px 96px);
+  filter:drop-shadow(0 10px 10px #4a123455);
 }
-h1{font-size:clamp(2.2rem,8vw,4rem);font-weight:800;letter-spacing:-.01em;text-shadow:0 3px 0 #8e1244}
-body>header p{margin:10px 0 0;font-size:1.1rem;max-width:42ch}
+body>header::after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:24px;
+  background:radial-gradient(circle at 24px 0,#d42a66 23px,transparent 24px) 0 0/48px 24px repeat-x;
+}
+h1{font-size:clamp(2.3rem,9vw,4.4rem);font-weight:800;text-shadow:0 4px 0 #7d0f3a,0 10px 18px #0005}
+body>header p{margin:10px 0 0;font-size:1.1rem}
 
-/* ========== 4. Mise en page ========== */
-main{max-width:1012px;margin:0 auto;padding:0 16px}
-section{margin:44px 0}
+/* Titres en étiquettes */
+.titre{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h2{
+  display:inline-block;padding:6px 20px;background:var(--carte);
+  border:3px solid var(--encre);border-radius:18px;box-shadow:var(--relief);transform:rotate(-1.2deg);
+}
+.small{color:var(--gris);font-weight:700}
+
+/* La note scotchée */
 .note{
-  position:relative;margin:-32px 0 0;padding:16px 20px;
-  background:var(--note);border-radius:20px;box-shadow:var(--ombre);
+  position:relative;margin:54px 0 0;padding:22px;background:var(--matin);
+  border-radius:4px 4px 28px 4px;box-shadow:var(--douce);transform:rotate(-.6deg);
 }
-.titre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.small{color:var(--gris);font-size:.95rem;max-width:68ch}
+.note::before{
+  content:"";position:absolute;top:-13px;left:50%;width:120px;height:26px;
+  translate:-50% 0;rotate:2deg;background:#ffffff99;box-shadow:0 2px 5px #0002;
+}
 
-/* ========== 5. Boutons ========== */
+/* Boutons à enfoncer */
 button{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:46px;padding:10px 20px;border:2px solid var(--encre);border-radius:99px;
-  background:var(--encre);color:var(--fond);font-weight:700;text-decoration:none;
-  transition:background-color .2s,color .2s,transform .12s;
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 22px;
+  border:3px solid var(--encre);border-radius:99px;background:var(--carte);color:var(--encre);
+  font-weight:700;text-decoration:none;box-shadow:0 5px 0 var(--encre);transition:transform .1s,box-shadow .1s;
 }
-.btn:active{transform:scale(.96)}
-.btn.doux{background:transparent;color:var(--encre)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--encre)}
 
-/* ========== 6. Jours ========== */
-.days{
-  position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;
-  margin:0 -4px 10px;padding:calc(10px + env(safe-area-inset-top)) 4px 10px;
-  background:var(--fond);scrollbar-width:none;scroll-snap-type:x proximity;
-}
-.days::-webkit-scrollbar{display:none}
+/* Jours */
+.days{display:flex;gap:10px;overflow-x:auto;padding:8px 4px 18px}
 .days button{
-  flex:1 0 auto;min-height:48px;padding:8px 18px;scroll-snap-align:start;
-  border:1px solid var(--ligne);border-radius:16px;background:var(--carte);color:var(--encre);
-  transition:background-color .2s,transform .12s;
+  flex:1 0 auto;min-height:50px;padding:8px 18px;background:var(--carte);color:var(--encre);
+  border:3px solid var(--encre);border-radius:16px;box-shadow:0 5px 0 var(--encre);transition:transform .15s;
 }
-.days button.active{background:#c42360;border-color:#c42360;color:#fff;box-shadow:0 4px 0 #8e1244}
-.days button:active{transform:translateY(2px)}
+.days button.active{background:#d42a66;color:#fff;transform:translateY(4px);box-shadow:0 1px 0 var(--encre)}
 
-/* ========== 7. Plateau repas ========== */
+/* Plateau en bois et cartes autocollantes */
 .plateau{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
-  padding:14px;background:var(--plateau);border-radius:38px;box-shadow:var(--ombre);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:24px;
+  background:repeating-linear-gradient(8deg,#0000 0 17px,#5a2d0c1c 17px 20px),var(--plateau);
+  border-radius:40px;box-shadow:inset 0 0 0 6px #ffffff33,inset 0 -10px 0 #0002,var(--douce);
 }
 .meal{
-  display:flex;flex-direction:column;align-items:flex-start;
-  padding:22px;border-radius:var(--rayon);background:var(--carte);
-  box-shadow:inset 0 3px 8px #2d21401c;
+  display:flex;flex-direction:column;align-items:flex-start;padding:22px;
+  border:3px solid var(--encre);border-radius:28px;box-shadow:var(--relief),var(--douce);
+  transform:rotate(-.7deg);transition:transform .25s,box-shadow .25s;
+  animation:poser .45s backwards;
 }
+.meal:nth-child(even){transform:rotate(.7deg)}
 .meal:nth-child(1){background:var(--matin)}
-.meal:nth-child(2){background:var(--midi)}
-.meal:nth-child(3){background:var(--gouter)}
-.meal:nth-child(4){background:var(--soir)}
+.meal:nth-child(2){background:var(--midi);animation-delay:.07s}
+.meal:nth-child(3){background:var(--gouter);animation-delay:.14s}
+.meal:nth-child(4){background:var(--soir);animation-delay:.21s}
 .meal header{display:flex;align-items:center;gap:14px}
 .emoji{
-  display:grid;place-items:center;flex:none;width:60px;height:60px;
-  font-size:2rem;background:var(--carte);border-radius:50%;box-shadow:var(--ombre);
+  display:grid;place-items:center;flex:none;width:68px;height:68px;font-size:2.2rem;border-radius:50%;
+  background:var(--carte);box-shadow:inset 0 0 0 7px var(--carte),inset 0 0 0 9px #8884,0 8px 12px -4px #0006;
 }
-.meal time{display:block;color:var(--gris);font-weight:700;font-variant-numeric:tabular-nums}
-.meal p{margin:16px 0 20px;font-size:1.08rem}
+.meal time{display:block;font-weight:700;color:var(--gris)}
+.meal p{margin:16px 0 22px;font-size:1.08rem}
 .meal p:dir(rtl){align-self:stretch}
 .meal .btn{margin-top:auto}
+@keyframes poser{from{opacity:0;translate:0 24px;scale:.94}}
 
-/* ========== 8. Courses ========== */
-.compteur{
-  padding:6px 16px;border-radius:99px;background:var(--midi);
-  font-weight:700;font-variant-numeric:tabular-nums;
-}
-.courses{columns:3 260px;column-gap:14px}
+/* Courses : feuilles de bloc-notes */
+.compteur{padding:6px 18px;background:var(--midi);border:3px solid var(--encre);border-radius:99px;font-weight:700;box-shadow:0 4px 0 var(--encre)}
+.courses{columns:3 260px;column-gap:22px;padding-top:6px}
 .groupe{
-  break-inside:avoid;margin-bottom:14px;padding:20px 16px;
-  background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);box-shadow:var(--ombre);
+  break-inside:avoid;margin-bottom:24px;padding:18px 16px;background:var(--carte);
+  border-top:14px solid var(--fraise);border-radius:14px;box-shadow:var(--douce),0 2px 0 #0002;
 }
-.groupe h3{margin:0 8px 10px}
-.groupe label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 8px;border-radius:12px;cursor:pointer}
-.groupe input{
-  appearance:none;-webkit-appearance:none;flex:none;display:grid;place-content:center;
-  width:24px;height:24px;margin:0;border:2px solid var(--gris);border-radius:8px;cursor:pointer;
-}
-.groupe input:checked{background:#2f7d5b;border-color:#2f7d5b}
-.groupe input:checked::after{content:"✓";color:#fff;font:800 16px/1 system-ui}
-.groupe input:checked+span{color:var(--gris);text-decoration:line-through}
+.groupe label{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:2px dashed #8884;cursor:pointer}
+.groupe input{flex:none;width:22px;height:22px;accent-color:#2f7d5b}
+.groupe input:checked+span{color:var(--gris);text-decoration:line-through wavy #d42a66}
 
-/* ========== 9. Sécurité et pied de page ========== */
-.securite{background:var(--carte);border:3px solid var(--fraise);border-radius:30px;padding:26px;box-shadow:var(--ombre)}
-.securite ul{margin:14px 0 0;padding-left:22px}
-.securite li{margin:10px 0;padding-left:4px}
-.securite li::marker{color:var(--fraise);font-size:1.2em}
-footer{padding:8px 16px calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--gris);font-size:.9rem}
-
-/* ========== 10. Fenêtre recette ========== */
+/* Sécurité, pied de page, fenêtre */
+.securite{background:var(--carte);border:3px solid var(--encre);border-radius:30px;padding:26px;box-shadow:var(--relief),var(--douce)}
+.securite h2{box-shadow:none;background:var(--gouter)}
+.securite li{margin:10px 0}
+.securite li::marker{color:var(--fraise)}
+footer{padding:8px 18px calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--gris)}
 dialog{
-  width:min(calc(100vw - 24px),580px);max-height:85vh;overflow:auto;overscroll-behavior:contain;
-  padding:26px;border:0;border-radius:30px;background:var(--carte);color:var(--encre);box-shadow:0 30px 80px #0007;
+  width:min(calc(100vw - 28px),580px);max-height:85vh;overflow:auto;padding:26px;color:var(--encre);
+  background:var(--carte);border:4px solid var(--encre);border-radius:32px;box-shadow:0 30px 80px #0009;
 }
-dialog[open]{animation:ouvrir .25s ease-out}
-dialog::backdrop{background:#17102bb3;backdrop-filter:blur(4px)}
-dialog ol{padding-left:22px}
+dialog[open]{animation:poser .3s}
+dialog::backdrop{background:#1b1030b8;backdrop-filter:blur(5px)}
 dialog li{margin:10px 0}
-dialog li::marker{color:var(--fraise);font-weight:800}
 body:has(dialog[open]){overflow:hidden}
-@keyframes ouvrir{from{opacity:0;transform:translateY(20px) scale(.97)}}
 
-/* ========== 11. Survol, mobile, accessibilité, impression ========== */
 @media (hover:hover){
-  .btn:hover{background:#c42360;border-color:#c42360;color:#fff}
-  .days button:not(.active):hover{background:var(--gouter)}
-  .groupe label:hover{background:var(--fond)}
+  .meal:hover{transform:translateY(-6px);box-shadow:10px 12px 0 var(--encre),var(--douce)}
+  .btn:hover{background:var(--matin)}
 }
 @media (max-width:640px){
-  body>header{padding-bottom:64px;border-radius:0 0 30px 30px}
-  .plateau{grid-template-columns:minmax(0,1fr);padding:9px;gap:9px;border-radius:32px}
-  .meal{padding:18px}
+  .plateau{grid-template-columns:minmax(0,1fr);padding:14px 16px 20px;gap:18px;border-radius:30px}
   .meal .btn,.titre .btn{width:100%}
   .securite,dialog{padding:20px}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
-  body{background:#fff;color:#000}
-  .days,.btn,dialog{display:none}
-  body>header{background:none;color:#000;padding:0 16px}
+  body,body>header{background:#fff;color:#000;filter:none}
+  body>header::after,.days,.btn,dialog{display:none}
   h1{text-shadow:none}
-  .meal,.groupe{break-inside:avoid;box-shadow:none}
+  .meal,.groupe{box-shadow:none;break-inside:avoid;transform:none}
 }
